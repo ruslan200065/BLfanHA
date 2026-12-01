@@ -26,7 +26,7 @@ Load only a module you built from trusted source. Loading an external module tai
 ## 2. Load it and verify telemetry
 
 ~~~bash
-ssh -p 22222 root@ha.local 'install -d -m 700 /mnt/data/blfan'
+ssh -p 22222 root@ha.local 'mkdir -p -m 700 /mnt/data/blfan'
 scp -O -P 22222 out/it87.ko root@ha.local:/mnt/data/blfan/
 ssh -p 22222 root@ha.local
 ~~~
@@ -58,7 +58,7 @@ tar -czf - Dockerfile .dockerignore backend |
 On the HAOS host:
 
 ~~~sh
-install -d -m 700 /mnt/data/blfan/state
+mkdir -p -m 700 /mnt/data/blfan/state
 umask 077
 # Generate the token only once. Keep it private.
 test -s /mnt/data/blfan/state/api.token ||
