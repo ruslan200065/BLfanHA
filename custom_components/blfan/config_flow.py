@@ -40,9 +40,7 @@ def validate_url(value):
 
 CONNECTION = vol.Schema(
     {
-        vol.Required(CONF_URL, default="http://127.0.0.1:8765"): vol.All(
-            str, validate_url
-        ),
+        vol.Required(CONF_URL, default="http://127.0.0.1:8765"): str,
         vol.Required(CONF_TOKEN): TextSelector(
             TextSelectorConfig(type=TextSelectorType.PASSWORD)
         ),
@@ -57,7 +55,13 @@ class ConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         errors = {}
         if user_input is not None:
             try:
+                user_input = {
+                    **user_input,
+                    CONF_URL: validate_url(user_input[CONF_URL]),
+                }
                 status = await self._validate(user_input)
+            except vol.Invalid:
+                errors["base"] = "invalid_url"
             except BackendAuthError:
                 errors["base"] = "invalid_auth"
             except BackendError:

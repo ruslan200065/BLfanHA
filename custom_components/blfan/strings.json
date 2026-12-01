@@ -17,7 +17,8 @@
     },
     "error": {
       "cannot_connect": "Could not connect to a compatible BLfanHA backend.",
-      "invalid_auth": "The API token was rejected."
+      "invalid_auth": "The API token was rejected.",
+      "invalid_url": "Enter a backend URL such as http://host:8765 without a path or query."
     },
     "abort": {
       "already_configured": "This fan backend is already configured.",
