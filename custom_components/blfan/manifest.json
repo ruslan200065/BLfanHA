@@ -1,0 +1,11 @@
+{
+  "domain": "blfan",
+  "name": "BLfanHA",
+  "codeowners": ["@ruslan200065"],
+  "config_flow": true,
+  "documentation": "https://github.com/ruslan200065/BLfanHA",
+  "integration_type": "device",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/ruslan200065/BLfanHA/issues",
+  "version": "0.1.0"
+}

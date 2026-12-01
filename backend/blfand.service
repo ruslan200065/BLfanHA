@@ -1,0 +1,19 @@
+[Unit]
+Description=BLfanHA host fan controller
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 /opt/blfan/blfand.py --token-file /etc/blfan/api.token
+StateDirectory=blfan
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectHome=yes
+ProtectSystem=strict
+Restart=on-failure
+KillMode=mixed
+TimeoutStopSec=15s
+
+[Install]
+WantedBy=multi-user.target

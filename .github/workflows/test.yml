@@ -1,0 +1,24 @@
+name: Test
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Check Python and metadata
+        run: |
+          python -m compileall -q backend custom_components
+          python -m json.tool hacs.json >/dev/null
+          python -m json.tool custom_components/blfan/manifest.json >/dev/null
+          bash -n scripts/build-haos-module.sh
+      - name: Exercise the backend
+        run: python -m unittest discover -s tests -v

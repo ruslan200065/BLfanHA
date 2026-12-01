@@ -1,0 +1,88 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect to the fan backend",
+        "data": {
+          "url": "Backend URL",
+          "token": "API token"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Update the backend token",
+        "data": {
+          "token": "API token"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Could not connect to a compatible BLfanHA backend.",
+      "invalid_auth": "The API token was rejected."
+    },
+    "abort": {
+      "already_configured": "This fan backend is already configured.",
+      "reauth_successful": "Token updated.",
+      "wrong_account": "This token belongs to a different backend."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Fan profiles and CPU stress test",
+        "description": "Times use Home Assistant's time zone. PWM values are raw (0–255). The service never lowers the firmware's starting PWM.",
+        "data": {
+          "day_start": "Day starts (HH:MM)",
+          "night_start": "Night starts (HH:MM)",
+          "day_pwm": "Day starting PWM",
+          "night_pwm": "Night starting PWM",
+          "stress_seconds": "Stress duration (seconds)",
+          "stress_limit": "Temperature limit (°C)",
+          "stress_workers": "CPU workers"
+        }
+      }
+    },
+    "error": {
+      "settings_rejected": "The backend rejected the settings. Check the times or connection."
+    }
+  },
+  "entity": {
+    "select": {
+      "profile": {
+        "name": "Fan profile",
+        "state": {
+          "firmware": "Firmware",
+          "schedule": "Schedule",
+          "day": "Day",
+          "night": "Night"
+        }
+      }
+    },
+    "sensor": {
+      "rpm": {
+        "name": "Fan speed"
+      },
+      "cpu_temperature": {
+        "name": "CPU temperature"
+      },
+      "start_pwm": {
+        "name": "Automatic starting PWM"
+      }
+    },
+    "button": {
+      "stress_start": {
+        "name": "Start CPU stress test"
+      },
+      "stress_stop": {
+        "name": "Stop CPU stress test"
+      }
+    },
+    "binary_sensor": {
+      "stress_running": {
+        "name": "CPU stress test"
+      },
+      "fault": {
+        "name": "Fan controller problem"
+      }
+    }
+  }
+}
