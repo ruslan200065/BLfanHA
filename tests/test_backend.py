@@ -76,7 +76,7 @@ class ControllerTests(unittest.TestCase):
         state = self.controller.action("/v1/profile", {"profile": "night"})
         self.assertEqual(state["start_pwm"], 20)
         state = self.controller.action("/v1/profile", {"profile": "day"})
-        self.assertEqual(state["start_pwm"], 48)
+        self.assertEqual(state["start_pwm"], Settings().day_pwm)
         self.assertEqual(int(self.mode.read_text()), 2)
         state = self.controller.action("/v1/profile", {"profile": "firmware"})
         self.assertEqual(state["start_pwm"], 20)
@@ -89,6 +89,18 @@ class ControllerTests(unittest.TestCase):
         self.assertTrue(self.controller.get_state()["error"])
         self.assertEqual(int(self.pwm.read_text()), 20)
         self.assertFalse(self.controller.override_path.exists())
+
+    def test_profiles_can_be_adjusted_independently(self):
+        self.controller.action("/v1/profile", {"profile": "night"})
+        settings = self.controller.action(
+            "/v1/settings", {"night_pwm": 64, "day_pwm": 128, "night_start": "23:00"}
+        )["settings"]
+        self.assertEqual(settings["night_start"], "23:00")
+        self.assertEqual(int(self.pwm.read_text()), 64)
+        self.controller.action("/v1/profile", {"profile": "day"})
+        self.assertEqual(int(self.pwm.read_text()), 128)
+        self.controller.action("/v1/profile", {"profile": "firmware"})
+        self.assertEqual(int(self.pwm.read_text()), 20)
 
     def test_recovers_abandoned_override_with_reenumerated_hwmon(self):
         self.controller.action("/v1/profile", {"profile": "day"})
@@ -109,7 +121,7 @@ class ControllerTests(unittest.TestCase):
         self.controller.tick()
         self.assertIn("externally", self.controller.get_state()["error"])
         self.assertEqual(int(self.pwm.read_text()), 77)
-        self.pwm.write_text("48")
+        self.pwm.write_text(str(Settings().day_pwm))
         self.controller.close()
 
     @patch("backend.blfand.subprocess.Popen")
@@ -160,7 +172,9 @@ class ControllerTests(unittest.TestCase):
                     ),
                     timeout=2,
                 ) as response:
-                    self.assertEqual(json.load(response)["start_pwm"], 48)
+                    self.assertEqual(
+                        json.load(response)["start_pwm"], Settings().day_pwm
+                    )
             finally:
                 server.shutdown()
                 worker.join()

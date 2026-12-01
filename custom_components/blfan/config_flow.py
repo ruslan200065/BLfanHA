@@ -16,7 +16,7 @@ from homeassistant.helpers.selector import (
 )
 
 from .client import BackendAuthError, BackendClient, BackendError
-from .const import DOMAIN
+from .const import DOMAIN, percent_to_pwm, pwm_to_percent
 
 
 def validate_url(value):
@@ -127,6 +127,8 @@ class OptionsFlow(config_entries.OptionsFlow):
                     "/v1/settings",
                     {
                         **user_input,
+                        "day_pwm": percent_to_pwm(user_input["day_pwm"]),
+                        "night_pwm": percent_to_pwm(user_input["night_pwm"]),
                         "timezone": self.hass.config.time_zone,
                     },
                 )
@@ -138,12 +140,12 @@ class OptionsFlow(config_entries.OptionsFlow):
             {
                 vol.Required("day_start", default=settings["day_start"]): str,
                 vol.Required("night_start", default=settings["night_start"]): str,
-                vol.Required("day_pwm", default=settings["day_pwm"]): vol.All(
-                    vol.Coerce(int), vol.Range(min=0, max=255)
-                ),
-                vol.Required("night_pwm", default=settings["night_pwm"]): vol.All(
-                    vol.Coerce(int), vol.Range(min=0, max=255)
-                ),
+                vol.Required(
+                    "day_pwm", default=pwm_to_percent(settings["day_pwm"])
+                ): vol.All(vol.Coerce(float), vol.Range(min=0, max=100)),
+                vol.Required(
+                    "night_pwm", default=pwm_to_percent(settings["night_pwm"])
+                ): vol.All(vol.Coerce(float), vol.Range(min=0, max=100)),
                 vol.Required(
                     "stress_seconds", default=settings["stress_seconds"]
                 ): vol.All(vol.Coerce(int), vol.Range(min=5, max=180)),

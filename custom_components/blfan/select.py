@@ -23,4 +23,8 @@ class FanProfile(FanEntity, SelectEntity):
         return {"active_profile": self.coordinator.data["active_profile"]}
 
     async def async_select_option(self, option):
+        if option == "schedule":
+            await self.coordinator.act(
+                "/v1/settings", {"timezone": self.hass.config.time_zone}
+            )
         await self.coordinator.act("/v1/profile", {"profile": option})

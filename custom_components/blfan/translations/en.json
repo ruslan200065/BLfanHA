@@ -30,12 +30,12 @@
     "step": {
       "init": {
         "title": "Fan profiles and CPU stress test",
-        "description": "Times use Home Assistant's time zone. PWM values are raw (0–255). The service never lowers the firmware's starting PWM.",
+        "description": "Times use Home Assistant's time zone. PWM is shown as a percent. Zero uses the firmware curve and the controller never applies a lower starting PWM than the factory setting.",
         "data": {
           "day_start": "Day starts (HH:MM)",
           "night_start": "Night starts (HH:MM)",
-          "day_pwm": "Day starting PWM",
-          "night_pwm": "Night starting PWM",
+          "day_pwm": "Day starting PWM (%)",
+          "night_pwm": "Night starting PWM (%)",
           "stress_seconds": "Stress duration (seconds)",
           "stress_limit": "Temperature limit (°C)",
           "stress_workers": "CPU workers"
@@ -83,6 +83,22 @@
       },
       "fault": {
         "name": "Fan controller problem"
+      }
+    },
+    "number": {
+      "day_pwm": {
+        "name": "Day starting PWM"
+      },
+      "night_pwm": {
+        "name": "Night starting PWM"
+      }
+    },
+    "time": {
+      "day_start": {
+        "name": "Day starts"
+      },
+      "night_start": {
+        "name": "Night starts"
       }
     }
   }

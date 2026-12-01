@@ -12,7 +12,14 @@ from .const import DOMAIN
 
 import logging
 
-PLATFORMS = [Platform.SENSOR, Platform.SELECT, Platform.BUTTON, Platform.BINARY_SENSOR]
+PLATFORMS = [
+    Platform.SENSOR,
+    Platform.SELECT,
+    Platform.BUTTON,
+    Platform.BINARY_SENSOR,
+    Platform.NUMBER,
+    Platform.TIME,
+]
 _LOGGER = logging.getLogger(__name__)
 
 

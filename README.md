@@ -21,7 +21,7 @@ The HA integration has a declared minimum of **Home Assistant 2025.10**. The ker
 1. Set up the backend using the [HAOS instructions](docs/haos.md) or [Linux instructions](docs/linux.md). Verify the backend reports positive RPM and a CPU temperature in Firmware mode.
 2. On HA **2026.11 or later**, open **Settings → Marketplace → Custom repositories**. On older HA with HACS, open **HACS → Custom repositories**. Add this repository as an **Integration** and download BLfanHA.
 3. Restart Home Assistant. Open **Settings → Devices & services → Add integration → BLfanHA**. Enter the backend URL and the API token. For the documented HAOS deployment the URL is `http://127.0.0.1:8765`.
-4. Open **Configure** on the BLfanHA integration. Save the settings once to copy Home Assistant's time zone to the backend. Choose **Schedule** on the **Fan profile** entity to activate the schedule.
+4. On the BLfanHA device, set **Day starting PWM**, **Night starting PWM**, **Day starts**, and **Night starts**. Choose **Schedule** on the **Fan profile** entity to activate time-based switching. The backend takes its time zone from Home Assistant when you select Schedule or change a start time. **Configure** lets you change both boundaries together and tune the stress test.
 
 [Add BLfanHA through My Home Assistant](https://my.home-assistant.io/redirect/hacs_repository/?owner=ruslan200065&repository=BLfanHA&category=integration) · [About Marketplace](https://www.home-assistant.io/integrations/marketplace/)
 
@@ -33,11 +33,11 @@ For a manual installation, copy `custom_components/blfan` from this repository i
 | --- | ---: | --- |
 | Startup profile on a fresh install | Firmware | Uses the fan controller's original value |
 | Day and night start | 08:00 and 22:00 | Schedule follows the selected time zone and supports crossing midnight |
-| Day starting PWM | 48 | Raw value 0–255. Start low and adjust by observing actual RPM |
-| Night starting PWM | 0 | Leaves the firmware baseline as the floor |
+| Day starting PWM | 40% | Independent slider. Adjust by observing actual RPM |
+| Night starting PWM | 0% | Uses the factory curve until you set a higher floor |
 | CPU test | 30 s, 2 workers, 80 °C | Configurable for 5–180 s, 1–16 workers and 60–90 °C. Worker count is capped by available CPUs |
 
-**Starting PWM is a parameter of the hardware's automatic curve**, so it is distinct from current duty or a percentage of maximum RPM. BLfanHA changes only that parameter, only while automatic control is active. The requested setting is clamped to at least the firmware's original value. Firmware mode restores that value. Do not run another fan controller against the same channel.
+**Starting PWM is a parameter of the hardware's automatic curve.** The sliders use 0–100% of the controller's 0–255 range. RPM is measured independently. BLfanHA changes the starting PWM while automatic control is active, with the original firmware value as the floor. **Firmware** always restores the original curve. Set either profile to **0%** to use the factory curve in that profile. Do not run another fan controller against the same channel.
 
 The host owns the schedule and continues enforcing it when HA is offline. The selected profile is saved. The stress test starts only when you press the button, requires a valid temperature and positive RPM, and temporarily uses at least the day starting PWM. It ends on timeout, temperature limit, missing telemetry, manual stop or backend shutdown. On completion the backend resumes the selected profile. It is a cooling comparison tool and does not diagnose hardware stability. HA shows test state, remaining time and peak sampled CPU temperature.
 

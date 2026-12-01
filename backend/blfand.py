@@ -37,7 +37,7 @@ class Settings:
     timezone: str = "UTC"
     day_start: str = "08:00"
     night_start: str = "22:00"
-    day_pwm: int = 48
+    day_pwm: int = 102
     night_pwm: int = 0
     stress_seconds: int = 30
     stress_limit: int = 80

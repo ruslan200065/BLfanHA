@@ -52,7 +52,7 @@ On your build machine, from the checkout:
 
 ~~~bash
 tar -czf - Dockerfile .dockerignore backend |
-  ssh -p 22222 root@ha.local 'docker build -t blfan-backend:0.1.0 -'
+  ssh -p 22222 root@ha.local 'docker build -t blfan-backend:0.2.0 -'
 ~~~
 
 On the HAOS host:
@@ -69,7 +69,7 @@ docker run -d --name blfan-backend --restart unless-stopped \
   -p 127.0.0.1:8765:8765 \
   --mount type=bind,source=/sys,target=/host-sys \
   --mount type=bind,source=/mnt/data/blfan/state,target=/data \
-  blfan-backend:0.1.0
+  blfan-backend:0.2.0
 
 token=$(cat /mnt/data/blfan/state/api.token)
 curl -fsS -H "Authorization: Bearer $token" http://127.0.0.1:8765/v1/status
